@@ -232,6 +232,15 @@ jobs:
   baseline-riscv-clabbe: *baseline-job
   baseline-riscv-collabora: *baseline-job
   baseline-riscv-qualcomm: *baseline-job
+  # The SpacemiT K3 device trees landed in v7.0.  Older stable kernels have no
+  # k3-pico-itx.dtb, so skip them instead of creating an incomplete node with
+  # "invalid_job_params: dtb file ... not found" for every stable build.
+  baseline-riscv-spacemit-k3-qualcomm:
+    <<: *baseline-job
+    rules:
+      min_version:
+        version: 7
+        patchlevel: 0
   baseline-x86: *baseline-job
   baseline-x86-baylibre: *baseline-job
   baseline-x86-kcidebug-amd: *baseline-job
@@ -2405,6 +2414,10 @@ jobs:
       <<: *kselftest-params-ramdisk
       collections: riscv
     rules:
+      # Only scheduled on k3-pico-itx, whose dtb exists from v7.0.
+      min_version:
+        version: 7
+        patchlevel: 0
       tree:
         - mainline
         - next
