@@ -817,7 +817,7 @@ scheduler:
       - spacemit-k1-bananapi-f3
       - eic7700-hifive-premier-p550
 
-  - job: baseline-riscv-qualcomm
+  - job: baseline-riscv-spacemit-k3-qualcomm
     event: *kbuild-gcc-14-riscv-node-event
     runtime:
       type: lava
